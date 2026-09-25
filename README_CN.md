@@ -15,7 +15,7 @@
 
 uni-api 是独立的 Rust 模型网关，提供 OpenAI 兼容接口及部分原生协议接口。
 可连接 OpenAI、Anthropic、Gemini、Vertex AI、Azure、AWS、xAI、OpenRouter、
-Cloudflare、[0-0.pro](https://0-0.pro/r/uniapi) 等上游。
+Requesty、Cloudflare、[0-0.pro](https://0-0.pro/r/uniapi) 等上游。
 
 ## ✨ 特性
 
@@ -241,7 +241,7 @@ providers:
       - causallm-35b-beta2ep-q6k: causallm-35b
       - anthropic/claude-sonnet-4-5
     tools: false
-    engine: openrouter # 强制使用某个消息格式，目前支持 gpt，claude，gemini，openrouter 原生格式，选填
+    engine: openrouter # 强制使用某个消息格式，目前支持 gpt，claude，gemini，openrouter，requesty 原生格式，选填
 
   # 豆包火山引擎翻译（Ark /api/v3/responses）
   - provider: doubao-translate

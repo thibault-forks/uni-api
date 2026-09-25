@@ -15,7 +15,7 @@
 
 uni-api is a standalone Rust gateway for OpenAI-compatible and native model APIs.
 It connects to OpenAI, Anthropic, Gemini, Vertex AI, Azure, AWS, xAI, OpenRouter,
-Cloudflare, [0-0.pro](https://0-0.pro/r/uniapi), and other upstreams.
+Requesty, Cloudflare, [0-0.pro](https://0-0.pro/r/uniapi), and other upstreams.
 
 ## ✨ Features
 
@@ -241,7 +241,7 @@ providers:
       - causallm-35b-beta2ep-q6k: causallm-35b
       - anthropic/claude-sonnet-4-5
     tools: false
-    engine: openrouter # Force the use of a specific message format, currently supports gpt, claude, gemini, openrouter native format, optional
+    engine: openrouter # Force the use of a specific message format, currently supports gpt, claude, gemini, openrouter, requesty native format, optional
 
   # Doubao (Volcengine Ark) Translation via /api/v3/responses
   - provider: doubao-translate
