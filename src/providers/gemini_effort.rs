@@ -87,7 +87,7 @@ pub(crate) fn route(provider: &Provider, upstream_model: &str) -> Option<(Preset
     let wire = match provider.engine.as_ref() {
         "gemini" | "vertex" | "vertex-gemini" => Wire::Gemini,
         "codex" => Wire::Responses,
-        "gpt" | "openrouter"
+        "gpt" | "openrouter" | "requesty"
             if provider
                 .base_url
                 .to_ascii_lowercase()
@@ -96,7 +96,7 @@ pub(crate) fn route(provider: &Provider, upstream_model: &str) -> Option<(Preset
             Wire::Responses
         }
         "gpt" | "openrouter" if openrouter() => Wire::OpenRouterChat,
-        "gpt" | "openrouter" => Wire::Chat,
+        "gpt" | "openrouter" | "requesty" => Wire::Chat,
         // Only this Messages gateway translates effort for Google models.
         "claude" if upstream_model.starts_with("google/") && openrouter() => {
             Wire::OpenRouterMessages

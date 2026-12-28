@@ -32,6 +32,7 @@ pub(crate) fn supports_provider(provider: &Provider) -> bool {
             "gpt"
                 | "codex"
                 | "openrouter"
+                | "requesty"
                 | "azure"
                 | "azure-databricks"
                 | "gemini"

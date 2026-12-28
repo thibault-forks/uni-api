@@ -74,7 +74,14 @@ fn target(base: &str, engine: &str, protocol: &str) -> Option<(&'static str, Str
             crate::providers::endpoints::typesafe_endpoint_url(url.as_str()).ok()?,
         ));
     }
-    if !matches!(engine, "codex" | "gpt" | "claude" | "gemini" | "openrouter") {
+    if !matches!(
+        engine,
+        "codex" | "gpt" | "claude" | "gemini" | "openrouter" | "requesty"
+    ) {
+        return None;
+    }
+    if engine == "requesty" && protocol == "gemini" {
+        // Requesty serves chat, Responses and Messages, but no /v1beta route.
         return None;
     }
     let prefix = if path.is_empty() {
@@ -355,5 +362,35 @@ mod tests {
             "chat"
         )
         .is_none());
+    }
+
+    #[test]
+    fn requesty_switches_between_the_protocols_it_serves() {
+        let provider = runtime_provider(
+            serde_json::from_value(
+                compile_provider(&json!({
+                    "provider": "requesty", "engine": "requesty",
+                    "base_url": "https://router.requesty.ai/v1/chat/completions",
+                    "api": "fixture", "model": ["anthropic/claude-haiku-4-5"],
+                    "model_upstream_protocols": {"anthropic/claude-haiku-4-5": "messages"}
+                }))
+                .unwrap(),
+            )
+            .unwrap(),
+            Arc::default(),
+        );
+        assert_eq!(options(&provider), vec!["responses", "chat", "messages"]);
+        assert!(crate::providers::interactions::supports_provider(&provider));
+        assert_eq!(
+            crate::providers::gemini_effort::route(&provider, "google/gemini-4-carbon")
+                .map(|(_, wire)| wire),
+            Some(crate::providers::gemini_effort::Wire::Chat)
+        );
+        let route = effective(provider, "anthropic/claude-haiku-4-5");
+        assert_eq!(route.engine.as_ref(), "claude");
+        assert_eq!(
+            route.base_url.as_ref(),
+            "https://router.requesty.ai/v1/messages"
+        );
     }
 }

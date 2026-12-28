@@ -606,7 +606,8 @@ fn fingerprint_provider(
         return crate::config::model_protocol::diagnostic(provider, model, "chat")
             .ok_or_else(unsupported);
     }
-    if !(matches!(engine.as_str(), "codex" | "gpt") || (!gemini && engine == "openrouter"))
+    if !(matches!(engine.as_str(), "codex" | "gpt")
+        || (!gemini && matches!(engine.as_str(), "openrouter" | "requesty")))
         || (engine == "codex" && provider.api_keys.iter().any(|k| k.contains(',')))
     {
         return Err(unsupported());
@@ -639,7 +640,7 @@ fn fingerprint_provider(
     ));
     let probe = Arc::make_mut(&mut provider);
     probe.base_url = url.to_string().into();
-    if engine != "openrouter" {
+    if !matches!(engine.as_str(), "openrouter" | "requesty") {
         probe.engine = if gemini { "gemini" } else { "gpt" }.into();
     }
     Ok(provider)
